@@ -1,4 +1,12 @@
 import streamlit as st
+import os
+import sys
+
+# Ensure repo root is on sys.path when running as a script from app/
+CURRENT_DIR = os.path.dirname(__file__)
+PARENT_DIR = os.path.dirname(CURRENT_DIR)
+if PARENT_DIR not in sys.path:
+    sys.path.insert(0, PARENT_DIR)
 
 from app.state import ensure_state, reset_chat, add_message, get_history
 from app.ui import sidebar_controls, render_chat
